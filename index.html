@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DRILL2</title>
+</head>
+<body>
+
+<h1>Heat Index Checker</h1>
+
+<label>Degree in °C:</label><br>
+<input type="number" id="t" placeholder="Input value"><br><br>
+
+<label>Humidity in %:</label><br>
+<input type="number" id="h" placeholder="Input value"><br><br>
+
+<button onclick="checkTemp()">Check</button>
+
+<div id="result"></div>
+
+<script>
+
+function checkTemp() {
+
+    let t = Number(document.getElementById("t").value);
+    let h = Number(document.getElementById("h").value);
+    let heatIndex = t + (0.33 * h) - 4;
+    let status = "";
+
+    switch (true) {
+
+        case (heatIndex <= 27):
+            status = "Comfortable / Cool";
+            break;
+
+        case (heatIndex >= 28 && heatIndex <= 32):
+            status = "Warm";
+            break;
+
+        case (heatIndex >= 33 && heatIndex <= 37):
+            status = "Hot";
+            break;
+
+        case (heatIndex >= 38 && heatIndex <= 41):
+            status = "Very Hot";
+            break;
+
+        case (heatIndex >= 42):
+            status = "Extreme Heat!!";
+            break;
+    }
+
+    document.getElementById("result").innerHTML =
+        "<p>Heat Index: " + heatIndex.toFixed(1) + " °C</p>" +
+        "<p>Status: " + status + "</p>";
+}
+
+</script>
+
+</body>
+</html>
